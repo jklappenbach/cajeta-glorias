@@ -1,0 +1,54 @@
+{
+    // Glorias — workspace root manifest. The `workspace` block is what
+    // distinguishes a workspace from a single-package project; the member
+    // manifests (engine/, app/) don't carry it.
+
+    "details": {
+        "name":               "dev.cajeta.glorias",
+        "version":            "0.1.0",
+        "description":        "Glorias — a proof-of-concept graphics engine built on the cajeta.gpu.gfx primitives.",
+        "license":            "MIT",
+        "authors":            ["Julian Klappenbach <julian@twilight.digital>"],
+        "cajeta-lang-version": "1.0"
+    },
+
+    "workspace": {
+        "members": [
+            "engine",
+            "app"
+        ],
+
+        // Members opting in with `"*"` inherit these version constraints.
+        "shared-dependencies": {
+            "cajeta.lang":    "1.0.*",
+            "cajeta.testkit": "1.0.*"
+        }
+    },
+
+    "settings": {
+        "repositories": [
+            { "name": "central", "url": "https://repo.cajeta.org", "priority": 0 }
+        ]
+    },
+
+    "tasks": {
+
+        // Build the library first, then the app that links it.
+        "build": {
+            "description": "Build the engine library, then the app",
+            "actions": [
+                { "run-task": "engine:build" },
+                { "run-task": "app:build" },
+                { "action": "exec", "command": "echo",
+                  "args":   ["[glorias] workspace build complete"] }
+            ]
+        },
+
+        "test": {
+            "description": "Run the engine library's tests",
+            "actions": [
+                { "run-task": "engine:test" }
+            ]
+        }
+    }
+}

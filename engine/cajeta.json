@@ -1,0 +1,67 @@
+{
+    // The Glorias ENGINE — a library member (no `entry-method`, so the build
+    // emits a reusable `.cja` archive rather than an executable). This is the
+    // opinionated layer that lives OUTSIDE cajeta stdlib by design: the frame
+    // scheduler, a concrete renderer, the scene model. See the spec in the
+    // cajeta repo: documents/cajeta-gfx/cajeta-gfx-spec.md.
+
+    "details": {
+        "name":               "dev.cajeta.glorias.engine",
+        "version":            "0.1.0",
+        "description":        "The Glorias engine library — the opinionated layer (frame scheduler, renderer, scene) over the cajeta.gpu.gfx primitives.",
+        "license":            "MIT",
+        "cajeta-lang-version": "1.0"
+    },
+
+    "settings": {
+        "capabilities": [],
+
+        // Inherits the version from workspace.shared-dependencies. As the
+        // cajeta.gpu.gfx primitive layer lands, gfx/math/splat deps are added
+        // here.
+        "dependencies": {
+            "cajeta.lang": "*"
+        },
+
+        "dev-dependencies": {
+            "cajeta.testkit": "1.0.*"
+        },
+
+        // NO `entry-method` — that is what makes this a library (.cja).
+        "build": {
+            "target": "host"
+        }
+    },
+
+    "tasks": {
+
+        "build": {
+            "description": "Compile the engine sources to a .cja library archive",
+            "actions": [
+                { "action": "build", "flavor": "debug", "profile": "dev", "id": "art" }
+            ],
+            "outputs": { "path": "${art.path}", "sha256": "${art.sha256}" }
+        },
+
+        "test": {
+            "description": "Build + run the engine's unit tests",
+            "actions": [
+                { "action": "build", "flavor": "debug", "profile": "test", "id": "art" },
+                { "action": "test",  "params": { "input": "${art.path}" } }
+            ]
+        },
+
+        "release": {
+            "description": "Optimized release build of the engine (.cja)",
+            "actions": [
+                { "action": "build", "flavor": "release", "profile": "release", "id": "art" }
+            ],
+            "outputs": { "path": "${art.path}", "sha256": "${art.sha256}" }
+        },
+
+        "clean": {
+            "description": "Wipe build outputs",
+            "actions": [ { "action": "clean" } ]
+        }
+    }
+}

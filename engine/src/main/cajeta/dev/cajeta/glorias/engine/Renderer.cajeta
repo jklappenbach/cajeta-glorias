@@ -1,0 +1,24 @@
+package dev.cajeta.glorias.engine;
+
+import cajeta.lang.System;
+
+/**
+ * Renderer — the opinionated render path (Glorias' choice, not stdlib's).
+ *
+ * v0.1 is a stub. The real renderer will compose the `cajeta.gpu.gfx`
+ * primitives — a graphics pipeline + render passes (gfx), BRDF lobes (gfx),
+ * camera/cull (gfx), and the minimal render-graph primitive — into a concrete
+ * forward/deferred path with a PBR material model. The render-graph SCHEDULER
+ * (transient aliasing / budget packing) is also Glorias', layered over the gfx
+ * pass-dependency primitive.
+ */
+public class Renderer {
+
+    public Renderer() {
+    }
+
+    /** Draw one frame. v0.1 just reports the tick (no GPU work yet). */
+    public void drawFrame(int frame) {
+        System.stdout.println("[glorias] frame " + frame + " — render-graph stub");
+    }
+}

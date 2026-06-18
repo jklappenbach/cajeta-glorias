@@ -1,0 +1,65 @@
+package dev.cajeta.glorias.engine;
+
+import cajeta.lang.System;
+
+/**
+ * Glorias — the opinionated graphics engine over the `cajeta.gpu.gfx` primitives.
+ *
+ * Per the spec (cajeta repo: documents/cajeta-gfx/cajeta-gfx-spec.md), stdlib
+ * gfx ships only the OPINION-FREE primitives (the rasterization / RT pipeline,
+ * BRDF lobes, the software rasterizer, virtual texturing, camera/cull, and a
+ * minimal render-graph). The OPINIONS live HERE, in Glorias:
+ *
+ *   - the frame SCHEDULER  — transient-resource aliasing, memory-budget packing,
+ *                            async-compute overlap policy, the frame structure;
+ *   - a concrete RENDERER  — a forward/deferred path + a PBR material model;
+ *   - the SCENE model      — how the world is organised and traversed;
+ *   - consumer conveniences — e.g. a 2-D `Canvas` (sprites + text).
+ *
+ * v0.1 is the skeleton: it builds against `cajeta.lang` only. As the
+ * `cajeta.gpu.gfx` primitive layer lands, {@link #run} grows from a tick loop
+ * into a real present-loop driving a swapchain through the render graph.
+ *
+ * The name: a *gloria* is an atmospheric-optics phenomenon (rings of light), and
+ * *glorias* are a Mexican confection made FROM cajeta — an engine built from
+ * Cajeta, just as the candy is built from cajeta. Sibling to `canela`.
+ */
+public class Engine {
+
+    String  name;
+    Renderer renderer;
+    boolean running;
+
+    public Engine(String name) {
+        this.name     = name;
+        this.renderer = new Renderer();
+        this.running  = false;
+    }
+
+    /** The engine library version (v0.1 skeleton == 1). */
+    public static int version() {
+        return 1;
+    }
+
+    /** Factory: a named engine instance. */
+    public static Engine create(String name) {
+        return new Engine(name);
+    }
+
+    /**
+     * The frame loop. v0.1 ticks `frames` times and asks the renderer to draw a
+     * stub frame; this is the seam where the scheduler will drive the gfx render
+     * graph once the primitives exist.
+     */
+    public void run(int frames) {
+        this.running = true;
+        System.stdout.println("[glorias] engine '" + this.name + "' starting");
+        int i = 0;
+        while (i < frames) {
+            this.renderer.drawFrame(i);
+            i = i + 1;
+        }
+        this.running = false;
+        System.stdout.println("[glorias] engine stopped");
+    }
+}

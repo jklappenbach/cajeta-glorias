@@ -1,0 +1,18 @@
+package dev.cajeta.glorias.app;
+
+import cajeta.lang.System;
+import dev.cajeta.glorias.engine.Engine;
+
+/**
+ * The Glorias sample executable — the smallest real consumer of the engine
+ * library. Creates an engine and runs a few frames.
+ */
+public class Main {
+
+    public static void main(String[] args) {
+        System.stdout.println("Glorias v0.1 — PoC graphics engine on cajeta.gpu.gfx");
+        Engine engine = Engine.create("glorias");
+        engine.run(3);
+        System.stdout.println("[glorias] done");
+    }
+}

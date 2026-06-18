@@ -1,0 +1,21 @@
+# Build outputs
+build/
+out/
+target/
+*.cja
+*.exe
+*.o
+*.obj
+
+# Logs
+*.log
+logs/
+
+# IDE / editor
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
